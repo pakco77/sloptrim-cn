@@ -1,0 +1,13 @@
+{
+  "name": "sloptrim-cn",
+  "owner": {
+    "name": "sloptrim-cn contributors"
+  },
+  "plugins": [
+    {
+      "name": "sloptrim-cn",
+      "source": "./",
+      "description": "中文 AI 文风 Linter：本地扫描中文 AI 腔模式，只修命中句，保留事实与立场。"
+    }
+  ]
+}

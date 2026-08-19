@@ -1,0 +1,48 @@
+{
+  "name": "sloptrim-cn",
+  "version": "0.1.0",
+  "description": "中文 AI 文风 Linter。扫描 .md/.txt 中文散文的前 256 KB，对照中文互联网 AI 腔模式库（对立金句、假洞察、AI 时代套话、三段式、金句强迫症、空泛过渡、机械节奏、字符层残留）给出 0-100 分和五档结论：干净、轻微腔调、混合、明显 AI 腔、通篇 AI 腔。命中即点名原句和段落，超阈值提示只修问题句。纯 Python 标准库，无网络，无模型，文本不出本机。只管散文，代码、配置和提交信息不碰。",
+  "author": {
+    "name": "sloptrim-cn contributors"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "chinese-writing",
+    "ai-slop",
+    "去AI味",
+    "中文写作",
+    "prose-linter",
+    "公众号",
+    "小红书",
+    "知乎",
+    "stylometry",
+    "markdown",
+    "linter",
+    "zero-dependency",
+    "claude-code"
+  ],
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/sloptrim-cn-activate.js\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/sloptrim-cn-guard.js\""
+          }
+        ]
+      }
+    ]
+  }
+}

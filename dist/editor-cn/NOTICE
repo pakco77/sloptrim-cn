@@ -1,0 +1,9 @@
+sloptrim-cn
+===========
+
+架构移植自 sloptrim（https://github.com/seyedehsanhadi/sloptrim），
+原作者 Seyed Ehsan Hadi，Apache License 2.0。
+
+移植范围：检测器 JSON 契约与五档评分、Node 钩子三件套（activate / guard / lib）、
+SKILL 契约结构（沉默原则、内容保留、最多两轮、防洗平自检）、插件装配方式。
+模式库（references/patterns.md）与全部中文规则为面向中文互联网写作的原创内容。
